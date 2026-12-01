@@ -2,7 +2,7 @@ import { Router } from "express";
 
 const messages = [
     {
-        text: "Hi there!",
+        text: "Hi there! I'm new here.",
         user: "Amando",
         added: new Date()
     },
@@ -10,6 +10,31 @@ const messages = [
         text: "Hello World!",
         user: "Charles",
         added: new Date()
+    },
+    {
+        text: "Three pointers get the highlights but a well-run pick and roll is pure poetry.",
+        user: "Hoops",
+        added: new Date("2026-11-29T21:05:00")
+    },
+    {
+        text: "Spent three hours debugging. It was a missing comma. I'm fine.",
+        user: "Dev0psy",
+        added: new Date("2026-11-30T14:12:00")
+    },
+    {
+        text: "When's Beyond The Spiderverse dropping? Anyone?...",
+        user: "MarcusAurelius",
+        added: new Date("2026-11-28T09:16:13")
+    },
+    {
+        text: "..........",
+        user: "Anonymous",
+        added: new Date("2026-11-25T09:04:53")
+    },
+    {
+        text: "Sindarov leads Gukesh 4-2 going into game 7.",
+        user: "Notaddictedtochess",
+        added: new Date("2026-11-23T09:19:27")
     }
 ];
 
