@@ -3,13 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
     <title>Message</title>
 </head>
 <body>
-    <h1><%= message.user %></h1>
-    <p><%= message.text %></p>
-    <p><%= message.added.toLocaleString() %></p>
-
-    <a href="/">Back to messages</a>
+    <main class="page">
+        <article class="note">
+            <h1><%= message.user %></h1>
+            <p><%= message.text %></p>
+            <time datetime="<%= message.added.toISOString() %>">
+                <%= message.added.toLocaleDateString('en-GB') %> -
+                <%= message.added.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: true}) %>
+            </time>
+        </article>
+    </main>
+    <a class="button" href="/">Back to messages</a>
 </body>
 </html>

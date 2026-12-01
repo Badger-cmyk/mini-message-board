@@ -10,9 +10,12 @@ app.use(express.urlencoded({ extended: true }))
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
+const assetsPath = path.join(__dirname, 'public')
 
 app.set('views', path.join(__dirname, 'views'))
 app.set('view engine', 'ejs')
+
+app.use(express.static(assetsPath))
 
 app.use('/', indexRouter)
 

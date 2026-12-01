@@ -3,19 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css">
     <title>Mini Message Board</title>
 </head>
 <body>
-    <h1>Mini Message Board</h1>
+    <main>
+        <h1 class="visually-hidden">Mini Message Board</h1>
+        <ul class="board">
+            <% messages.forEach((message, index) => { %>
+                <li class="note">
+                    <h2><%= message.user %></h2>
+                    <a href="/messages/<%= index %>"><%= message.text %></a>
+                    <time datetime="<%= message.added.toISOString() %>">
+                        <%= message.added.toLocaleDateString('en-GB') %> -
+                        <%= message.added.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: true }) %>
+                    </time>
+                </li>
+            <% }) %>
+        </ul>
+    </main>
 
-    <% messages.forEach((message, index) => { %>
-        <div>
-            <h3><%= message.user %></h3>
-            <a href="/messages/<%= index %>">
-                <p> <%= message.text %></p>
-            </a>         
-            <p> <%= message.added.toLocaleString() %></p>
-        </div>
-    <% }) %>
+    <nav class="bar">
+        <a class="button" href="/new">New Post</a>
+    </nav>
 </body>
 </html>

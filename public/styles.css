@@ -1,0 +1,183 @@
+:root {
+    --cork: #b98b5b;
+    --ink: #1a1a1a;
+    --brown: #4a2f18;
+    --brown-hover: #33200f;
+    --paper: #fbf1dc;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background-color: var(--cork);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.1 0 0 0 0.7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.board {
+    list-style: none;
+    margin: 0;
+    padding: 2.5rem 1.5rem 7rem; /* bottom space so the fixed bar never covers notes */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2.5rem 1.5rem;
+}
+
+.note {
+    --note: var(--paper);
+    --pin: #8b4a3f;
+
+    position: relative;
+    min-width: 11rem;
+    max-width: 20rem;
+    padding: 1.25rem 1rem 0.6rem;
+    background: var(--note);
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.3);
+    overflow-wrap: anywhere; /* long unbroken strings wrap instead of overflowing */
+}
+
+.note h1,
+.note h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+}
+
+.note a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+}
+
+.note a:hover { text-decoration: underline; }
+
+.note time {
+    display: block;
+    margin-top: 0.7rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid rgb(0 0 0 / 0.1);
+    text-align: right;
+    font-size: 0.75rem;
+    color: #333;
+}
+
+.note::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.5), transparent 45%), var(--pin);
+    box-shadow: 0 4px 5px rgb(0 0 0 / 0.35);
+}
+
+.board .note:nth-child(5n + 1) { --note: #cdf5ff; --pin: #b85450; }
+.board .note:nth-child(5n + 2) { --note: #e1ffc9; --pin: #8fd9a8; }
+.board .note:nth-child(5n + 3) { --note: #cfeaff; --pin: #8b4a3f; }
+.board .note:nth-child(5n + 4) { --note: #c9ffe4; --pin: #2e8b57; }
+.board .note:nth-child(5n + 5) { --note: #d4ffc7; --pin: #a14fd1; }
+
+.button {
+    display: inline-block;
+    padding: 0.65rem 2.5rem;
+    border: 2px solid var(--brown);
+    border-radius: 4px;
+    background: var(--brown);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bar .button {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--brown);
+}
+
+.bar .button:hover {
+    background: #fff;
+    border-color: #fff;
+}
+
+.button:hover { 
+    background: var(--brown-hover);
+    border-color: var(--brown-hover);
+}
+
+.button.secondary {
+    background: transparent;
+    color: var(--brown);
+}
+
+.button.secondary:hover { 
+    background: rgb(74 47 24 / 0.1); 
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 2px;
+}
+
+.bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    background: linear-gradient(90deg, #7a5a36, #a08358 50%, #4a301a);
+}
+
+.bar a:focus-visible {
+    outline-color: #fff;
+}
+
+.page {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: 3rem 1rem;
+}
+
+.page .note { width: min(100%, 26rem); max-width: none; }
+
+form.note { display: grid; gap: 0.5rem; padding-top: 1.5rem; }
+form.note h1 { font-size: 1.25rem; }
+form.note label { font-weight: 600; }
+
+form.note input,
+form.note textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #8a6a45;
+    border-radius: 3px;
+    font: inherit;
+    background: #fffdf8;
+}
+
+form.note textarea { resize: vertical; }
+form.note .button { justify-self: start; margin-top: 0.5rem; }
+
+@media (max-width: 480px) {
+    .board { justify-content: center; }
+    .note { max-width: 100%; }
+}
