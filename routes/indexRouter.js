@@ -20,7 +20,7 @@ indexRouter.get('/', (req,res) => {
 })
 
 indexRouter.get('/new', (req,res) => {
-    res.send('New Message')
+    res.render('form')
 })
 
 export default indexRouter

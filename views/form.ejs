@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Message</title>
+</head>
+<body>
+    <h1>Post a New Message</h1>
+
+    <form method="POST" action="/new">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="message">Your Message:</label>
+        <textarea 
+            name="message" 
+            id="message" 
+            placeholder="Type your message here..." 
+            rows="5" 
+            cols="40"
+            required>
+        </textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
