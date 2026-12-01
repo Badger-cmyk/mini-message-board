@@ -23,4 +23,17 @@ indexRouter.get('/new', (req,res) => {
     res.render('form')
 })
 
+indexRouter.post('/new', (req,res) => {
+    const { name, message } = req.body
+
+    const newMessage = {
+        text: message.trim().charAt(0).toUpperCase() + message.slice(1),
+        user: name.charAt(0).toUpperCase() + name.slice(1),
+        added: new Date()
+    }
+
+    messages.push(newMessage)
+    res.redirect('/')
+})
+
 export default indexRouter
