@@ -8,6 +8,9 @@ Built using Node.js and Express.js, with EJS for server-side rendering. The appl
 
 Built as part of [The Odin Project's NodeJS curriculum](https://www.theodinproject.com/lessons/node-path-nodejs-mini-message-board).
 
+## Live Demo
+[Post a message](https://mini-message-board-gu1c.onrender.com/)
+
 ## Built With
 
 - Node.js
